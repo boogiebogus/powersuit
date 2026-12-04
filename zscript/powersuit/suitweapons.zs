@@ -39,6 +39,33 @@ class HDPowersuitArm : hdactor
 		obituary "%o fell for war crimes."; //gross hack
 	}
 	
+	override string getobituary(actor victim,actor inflictor,name mod,bool playerattack){
+		String msg;
+		if(master){
+			msg="%o fell for "..master.gettag().."'s war crimes.";
+			if (!hdlivescounter.livesmode() && !hd_flagpole){
+				/*if(teamplay){
+					let masterteam = players[friendplayer - 1].getteam();
+					for(int i = 0; i  < MAXPLAYERS; i++){
+					if((players[i].getteam()) == masterteam)players[i].fragcount++;
+					if(((players[i].fragcount) >= fraglimit) && (fraglimit > 0)){
+						console.printf("Fraglimit hit.");
+						Level.ExitLevel(0, false);
+					}
+				}
+			}else{*/
+				players[friendplayer - 1].fragcount++;
+				if(((players[friendplayer - 1].fragcount) >= fraglimit) && (fraglimit > 0)){
+					console.printf("Fraglimit hit.");
+					Level.ExitLevel(0, false);
+					}
+				//}
+			}
+		}
+		if(msg)return msg;
+		return "%o fell for war crimes.";
+	}
+	
 	virtual void fillmags()
 	{
 		for (int i = 0; i < maxmags; i++)
@@ -450,6 +477,8 @@ class HDPowersuitArm : hdactor
 			warp(suitcore, 12, (isleft ? -24 : 24), suitcore.haslegs ? 28 : 8, angle,  
 					WARPF_INTERPOLATE | WARPF_NOCHECKPOSITION | WARPF_ABSOLUTEANGLE);			
 			angle = suitcore.torso.angle;
+			master = suitcore.master;
+			friendplayer = suitcore.friendplayer;
 			
 			if (armpoint && suitcore.driver)
 			{			
